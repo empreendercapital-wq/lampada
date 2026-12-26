@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lâmpada</title>
+  <meta name="theme-color" content="#0d2a6b">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icone-v4-192.png') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icone-v4-192.png') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script>
+    // tema: usa a escolha salva; sem escolha, segue o celular
+    try {
+      var tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+      document.documentElement.dataset.tema = tema;
+    } catch (e) {}
+  </script>
+  <script>
+    // abertura: só no app instalado e uma vez a cada vez que ele é aberto
+    try {
+      if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && !sessionStorage.getItem('abertura')) {
+        sessionStorage.setItem('abertura', '1');
+        document.documentElement.classList.add('abrindo');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+<div class="abertura" aria-hidden="true"><img src="{{ url_for('static', filename='abertura-v2.png') }}" alt=""><p>Versão {{ versao }}</p></div>
+<main>
+  <button type="button" class="tema" id="tema" aria-label="Alternar tema claro ou escuro">
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+  </button>
+  {% if request.endpoint not in ('entrar', 'cadastro') %}
+  <div class="faixa"><img src="{{ url_for('static', filename='logo.png') }}" alt="Departamento de Missões e Evangelismo"></div>
+  {% endif %}
+  {% block topo %}{% endblock %}
+  {% with avisos = get_flashed_messages() %}
+    {% for a in avisos %}<div class="aviso" role="status">{{ a }}</div>{% endfor %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+  <footer>
+    <img src="{{ url_for('static', filename='edb-v3.png') }}" alt="Escola Bíblica Dominical - Igreja de Deus Parque das Flores">
+    <div>Versão {{ versao }} - Todos os direitos reservados.</div>
+    <div class="autor">Criação: Ev. Ivaldo Moura</div>
+  </footer>
+</main>
+{% if aba %}
+<nav aria-label="Menu">
+  <a href="{{ url_for('inicio') }}" class="{{ 'ativa' if aba=='hoje' }}">Hoje</a>
+  <a href="{{ url_for('plano') }}" class="{{ 'ativa' if aba=='plano' }}">Plano</a>
+  <a href="{{ url_for('igreja') }}" class="{{ 'ativa' if aba=='igreja' }}">Igreja</a>
+</nav>
+{% endif %}
+<script>
+  document.getElementById('tema').onclick = function () {
+    var novo = document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+    document.documentElement.dataset.tema = novo;
+    try { localStorage.setItem('tema', novo); } catch (e) {}
+  };
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>

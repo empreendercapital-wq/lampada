@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="acesso">
+  <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="Departamento de Missões e Evangelismo">
+  <h1><img class="titulo" src="{{ url_for('static', filename='titulo-lampada.png') }}" alt="Lâmpada"></h1>
+  <p class="verso">“Lâmpada para os meus pés é tua palavra e luz para o meu caminho.”<br><b>Salmos 119:105</b></p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label for="telefone">Telefone com DDD</label>
+    <input id="telefone" name="telefone" type="tel" autocomplete="tel" required>
+    <label for="pin">PIN</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+    <button class="principal">Entrar</button>
+  </form>
+  <a class="contorno" href="{{ url_for('cadastro') }}">Criar meu cadastro</a>
+  <p class="nota">Esqueceu o PIN? <a class="fale" href="https://wa.me/5562994302466?text=Ol%C3%A1%21%20Esqueci%20meu%20PIN%20do%20app%20L%C3%A2mpada." target="_blank" rel="noopener">Fale Conosco</a></p>
+</div>
+{% endblock %}

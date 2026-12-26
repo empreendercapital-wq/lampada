@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="pagina">
+  <h1>Escolha seu plano</h1>
+  <p>Toda a Bíblia, no seu ritmo.</p>
+  {% if atual %}<div class="alerta">Ao começar um novo plano, o progresso da Bíblia recomeça do zero.</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label class="opcao"><input type="radio" name="meses" value="6" required>
+      <span><b>6 meses</b><em>6 a 7 capítulos por dia</em>Cerca de 25 minutos diários</span></label>
+    <label class="opcao"><input type="radio" name="meses" value="12">
+      <span><b>12 meses</b><em>3 a 4 capítulos por dia</em>Cerca de 13 minutos diários</span></label>
+    <label for="inicio">Quando você quer começar?</label>
+    <input id="inicio" name="inicio" type="date" value="{{ hoje }}" required>
+    <button class="principal">Começar</button>
+  </form>
+  {% if atual %}<a class="contorno" href="{{ url_for('plano') }}">Cancelar</a>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block topo %}
+<header>
+  <span class="saudacao">Paz do Senhor,</span>
+  <h1>{{ g.user.name.split()[0] }}</h1>
+  <span>Plano de {{ plano.months }} meses</span>
+</header>
+{% endblock %}
+{% block conteudo %}
+<section class="cartao leitura">
+  {% if completo %}
+    <h2>Você leu toda a Bíblia!</h2>
+    <p>Glória a Deus!</p>
+    <a class="contorno" href="{{ url_for('novo_plano') }}">Começar um novo plano</a>
+  {% else %}
+    <span class="rotulo">DIA {{ numero }} DE {{ total_dias }} • {{ data.strftime('%d/%m') }}</span>
+    {% if hoje < inicio %}<p>Seu plano começa em {{ inicio.strftime('%d/%m/%Y') }}.</p>
+    {% elif data > hoje %}<p>Você está adiantado. Que bênção!</p>
+    {% elif atrasados %}<p>{{ atrasados }} dia(s) pendente(s). <a href="{{ url_for('plano') }}">Reorganizar</a></p>{% endif %}
+    <h2>{{ leitura }}</h2>
+    <p>Toque no capítulo para ler:</p>
+    <div class="capitulos">
+      {% for c in capitulos %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.texto }}</a>{% endfor %}
+    </div>
+    <form method="post" action="{{ url_for('concluir') }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input type="hidden" name="de" value="{{ plano.done }}">
+      <input type="hidden" name="ate" value="{{ ate }}">
+      <button class="principal">Concluí a leitura</button>
+    </form>
+  {% endif %}
+  {% if pode_desfazer %}
+    <form method="post" action="{{ url_for('desfazer') }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <button class="texto">Desfazer a última marcação</button>
+    </form>
+  {% endif %}
+</section>
+<section class="cartao progresso">
+  <svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="{{ pct|round|int }}% da Bíblia">
+    <circle cx="46" cy="46" r="39" fill="none" stroke="#f6ead0" stroke-width="10"/>
+    {% if pct > 0 %}<circle cx="46" cy="46" r="39" fill="none" stroke="#d99a0b" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="{{ 245.04 * pct / 100 }} 245.04" transform="rotate(-90 46 46)"/>{% endif %}
+    <text x="46" y="52" text-anchor="middle">{{ pct|round|int }}%</text>
+  </svg>
+  <div>
+    <b>{% if sequencia == 0 %}Comece hoje{% elif sequencia == 1 %}1 dia seguido{% else %}{{ sequencia }} dias seguidos{% endif %}</b>
+    <span>{{ plano.done }} de {{ total }} capítulos</span>
+  </div>
+</section>
+{% endblock %}

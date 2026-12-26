@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="pagina">
+  <h1>Meu plano</h1>
+  <p>Data final: {{ fim.strftime('%d/%m/%Y') }}</p>
+  <div class="cartao">
+    {% for nome, lidos, total in barras %}
+      <div class="linha"><b>{{ nome }}</b><span>{{ lidos }} de {{ total }}</span></div>
+      <div class="barra"><div style="width: {{ lidos * 100 / total }}%"></div></div>
+    {% endfor %}
+  </div>
+  {% if atrasados %}
+  <div class="alerta">
+    <b>Ficou para trás? Sem problema.</b>
+    <p>{{ atrasados }} dia(s) pendente(s).</p>
+    <form method="post" action="{{ url_for('recuperar') }}" class="dupla">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      {% if pode_redistribuir %}<button class="azul" name="modo" value="redistribuir">Redistribuir</button>{% endif %}
+      <button class="contorno" name="modo" value="estender">Mudar data final</button>
+    </form>
+  </div>
+  {% endif %}
+  <div class="cartao">
+    {% for d in dias %}
+      <div class="dia {{ 'lido' if d.lido }}">
+        <i aria-label="{{ 'Lido' if d.lido else 'Pendente' }}">{{ '✓' if d.lido }}</i>
+        <span>{{ d.data.strftime('%d/%m') }}</span><b>{{ d.texto }}</b>
+      </div>
+    {% endfor %}
+  </div>
+  <a class="contorno" href="{{ url_for('novo_plano') }}">Começar um novo plano</a>
+  <form method="post" action="{{ url_for('sair') }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="texto">Sair</button>
+  </form>
+  <details>
+    <summary>Excluir minha conta</summary>
+    <form method="post" action="{{ url_for('excluir_conta') }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <label for="pin">Digite seu PIN para apagar tudo</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="6" required>
+      <button class="principal">Excluir definitivamente</button>
+    </form>
+  </details>
+  <a href="{{ url_for('privacidade') }}">Privacidade</a>
+</div>
+{% endblock %}

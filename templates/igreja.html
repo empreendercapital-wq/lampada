@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="pagina">
+  <h1>Lendo juntos</h1>
+  <div class="destaque"><strong>{{ capitulos }}</strong>capítulos lidos pela igreja</div>
+  <div class="dupla">
+    <div class="cartao numero"><strong>{{ membros }}</strong>{{ 'membro inscrito' if membros == 1 else 'membros inscritos' }}</div>
+    <div class="cartao numero"><strong>{{ semana }}</strong>{{ 'leu' if semana == 1 else 'leram' }} nos últimos 7 dias</div>
+  </div>
+  <a class="principal" href="{{ whatsapp }}" target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
+</div>
+{% endblock %}

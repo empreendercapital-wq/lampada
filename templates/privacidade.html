@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="pagina">
+  <h1>Privacidade</h1>
+  <div class="cartao">
+    <p><b>O que guardamos:</b> nome, telefone, PIN (protegido por código) e seu progresso de leitura.</p>
+    <p><b>Para quê:</b> mostrar o seu plano e somar os totais da igreja. Participar do app revela convicção religiosa, dado sensível pela LGPD, por isso pedimos sua autorização.</p>
+    <p><b>Quem vê:</b> o app mostra aos membros somente totais. Não há tela com o progresso individual. O responsável técnico tem acesso ao banco de dados para manutenção.</p>
+    <p><b>Seus direitos:</b> você pode excluir a conta e todos os dados na aba Plano. Dúvidas: Departamento de Missões e Evangelismo.</p>
+  </div>
+  <a class="contorno" href="{{ url_for('inicio') }}">Voltar</a>
+</div>
+{% endblock %}
